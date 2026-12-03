@@ -1,28 +1,29 @@
-import logo from './logo.svg';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import './App.css';
-
+import LogInForm from './micro/logInForm';
+import CreateLog from './micro/CreateLog';
+import Header from './medium/Header';
+import Presentation from './pages/Presentation';
+import Photo from './pages/Photo';
+import NotFound from './pages/NotFound';
 function App() {
   return (
-    
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <h1 className="text-3xl font-bold text-red-600">
-      Bonjour Tailwind !
-    </h1>
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <>
+    <Router>
+      <Header />
+        <Routes>
+            <Route path="/Presentation" element={<Presentation />} />
+            <Route path="/Photo" element={<Photo />} />
+            <Route path="/page3" element={<h1>Page 3</h1>} />
+            <Route path="*" element={<NotFound />} />
+        </Routes>
+    </Router>
+    <div className="bg-violet-600 min-h-screen flex flex-wrap flex-row gap-10 items-center justify-center">
+        <LogInForm />
+        <CreateLog />
     </div>
+    </>
+    
   );
 }
 
