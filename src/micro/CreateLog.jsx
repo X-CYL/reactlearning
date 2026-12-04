@@ -1,9 +1,11 @@
 const CreateLog = () => {
   return (
     <div className="flex flex-col items-center min-h-screen py-2 ">
-      <h1 className="text-3xl font-bold text-yellow-600">Create Log</h1>
-      <form className="w-full max-w-sm border p-4 rounded-md bg-blue-300">
-        <div className="mb-4">
+      <div className="w-[600px] flex flex-col">
+        
+      </div>
+      <form className="w-full max-w-sm border p-4 rounded-md bg-blue-300"> 
+        <div className="mb-4"> 
           <label
             className="block text-gray-700 text-sm font-bold mb-2"
             htmlFor="username"

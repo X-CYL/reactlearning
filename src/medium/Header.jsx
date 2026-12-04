@@ -1,9 +1,12 @@
 
-import {BrowserRouter as Route,Link} from 'react-router-dom';
+import React, { useState } from 'react';
+import {Link} from 'react-router-dom';
+import SignUp from '../modals/SignUp';
 const Header = () => {      
-
+    const [signupModal, setSignupModal] = useState(false);
     return (
-            <header className="bg-green-500 shadow">
+        <>
+        <header className="bg-green-500 shadow">
 
       <nav className="max-w-7xl mx-auto py-6 px-4
         flex flex-wrap justify-between items-center gap-9">
@@ -14,11 +17,16 @@ const Header = () => {
 
         <Link to="/Photo">Photo</Link>
 
-        <Link to="/page3">Page 3</Link>
+        <button onClick={() => setSignupModal(true)}>Sign Up</button>
+        <button>Sign In</button>
 
       </nav>
 
     </header>
+    <SignUp isVisible={signupModal} onClose={() => setSignupModal(false)}
+    />
+    </>
+        
     );
 };
 

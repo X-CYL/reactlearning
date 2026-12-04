@@ -11,6 +11,7 @@ const LogInForm = () => {
         </label>
         <input type="password" id="password" name="password" placeholder="**************"/>
       </form>
+      <p>Not registered? <Link to="/signup">Sign up here</Link></p>
     </div>
   );
 };
