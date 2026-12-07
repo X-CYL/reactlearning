@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 const LogInForm = () => {
   return (
     <div className="flex flex-col items-center min-h-screen py-2">
@@ -11,7 +12,6 @@ const LogInForm = () => {
         </label>
         <input type="password" id="password" name="password" placeholder="**************"/>
       </form>
-      <p>Not registered? <Link to="/signup">Sign up here</Link></p>
     </div>
   );
 };
