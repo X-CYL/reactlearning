@@ -8,6 +8,7 @@ const SignIn = ({ isVisible, onClose }) => {
     const [pass, setPass] = useState("");
     const [errName, setErrName] = useState("");
     const [errPass, setErrPass] = useState("");
+    const[showPassword, setShowPassword]= useState(false)
 
     const HandleSubmit = (e) => {
         e.preventDefault();
@@ -71,7 +72,6 @@ const SignIn = ({ isVisible, onClose }) => {
                                 setErrName("");
                             }}
                         />
-
                         {errName && (
                             <p style={{ color: "red" }}>{errName}</p>
                         )}
@@ -81,10 +81,12 @@ const SignIn = ({ isVisible, onClose }) => {
                         <label className="block text-gray-700 text-sm font-bold mb-2">
                             Password
                         </label>
-
-                        <input
+                        <div className="relative flex items-center ">
+                            <p type="button"
+                           onClick={() => setShowPassword(!showPassword)} className="absolute right-3 text-center cursor-pointer">⏿</p>
+                            <input
                             className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700"
-                            type="password"
+                            type={showPassword ? "text" : "password"}
                             placeholder="******************"
                             value={pass}
                             onChange={(e) => {
@@ -92,6 +94,8 @@ const SignIn = ({ isVisible, onClose }) => {
                                 setErrPass("");
                             }}
                         />
+                        </div>
+                        
 
                         {errPass && (
                             <p style={{ color: "red" }}>{errPass}</p>
