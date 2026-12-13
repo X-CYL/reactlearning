@@ -60,13 +60,13 @@ const SignIn = ({ isVisible, onClose }) => {
 
                     <div className="mb-4">
                         <label className="block text-gray-700 text-sm font-bold mb-2">
-                            Username
+                            S'identifier
                         </label>
 
                         <input
                             className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700"
                             type="text"
-                            placeholder="Username"
+                            placeholder="Pseudo"
                             value={signin}
                             onChange={(e) => {
                                 setSignin(e.target.value);
