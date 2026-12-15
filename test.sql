@@ -1,4 +1,4 @@
--- Active: 1796907389468@@127.0.0.1@3306@users
+-- Active: 1797257592215@@127.0.0.1@3306@users
 show databases;
 show tables;
 select * from personnes;
@@ -26,4 +26,13 @@ ADD CONSTRAINT fk_articles_users
 FOREIGN KEY (user_id)
 REFERENCES user(id);
 
+describe articles;
+show tables;
+use users;
+show tables;
+select * from user;
+select * from articles;
+insert into articles (id,title,alt,content,picture,user_id)
+VALUES (1,"la ville", "une ville en hiver","une ville en hivers apres la tombee de la neige","../../media/athens.jpeg",2),
+        (2,"la campagne","la campagen en ete","une ferme a la campagne et ete et a l ombre d'un arbre","../../media/chapiteau.jpeg",2);
 describe articles;

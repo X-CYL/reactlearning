@@ -134,6 +134,7 @@ const Presentation = () => {
                             className="w-full border rounded p-2 bg-zinc-300 text-black"
                             type="file"
                             accept="image/*"
+                            id= "picture"
                             onChange={(e) => {
                                 const file = e.target.files[0];
 
