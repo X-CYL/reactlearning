@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 
 import Logo from '../media/React.png';
@@ -6,24 +7,29 @@ import InputComp from '../micro/InputComp';
 
 const Presentation = () => {
 
-    // Les états du formulaire
-    const [title, setTitle] = useState("");
-    const [comment, setComment] = useState("");
-    const [article, setArticle] = useState("");
-    const [photo, setPhoto] = useState(null);
+    // États du formulaire
+    const [title, setTitle] = useState('');
+    const [alt, setAlt] = useState('');
+    const [content, setContent] = useState('');
+    
+    const [picture, setPicture] = useState(null);
+    console.log(title);
+    console.log(alt);
+    console.log(content)
+    console.log(picture);
 
-    // URL temporaire pour afficher la photo
+    // Aperçu de la photo
     const [imageUrl, setImageUrl] = useState(null);
 
-    // Création et nettoyage de l'URL de la photo
+    // Création et nettoyage de l'URL temporaire
     useEffect(() => {
 
-        if (!photo) {
+        if (!picture) {
             setImageUrl(null);
             return;
         }
 
-        const url = URL.createObjectURL(photo);
+        const url = URL.createObjectURL(picture);
 
         setImageUrl(url);
 
@@ -31,17 +37,58 @@ const Presentation = () => {
             URL.revokeObjectURL(url);
         };
 
-    }, [photo]);
+    }, [picture]);
 
-    // Gestion de l'envoi du formulaire
-    const handleSubmit = (e) => {
+    
+
+    // Envoi du formulaire
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log("Titre :", title);
-        console.log("Commentaire :", comment);
-        console.log("Article :", article);
-        console.log("Photo :", photo);
 
-        alert("Les informations ont bien été récupérées !");
+        if (!picture) {
+            alert('Veuillez sélectionner une photo');
+            return;
+        }
+
+        const formData = new FormData();
+
+        formData.append("title",title);
+        formData.append("alt",alt);
+        formData.append("content",content);
+        formData.append("picture",picture);
+
+        try {
+
+            const response = await fetch(
+                'http://localhost:3000/api/articles',
+                {
+                    method: 'POST',
+                    body: formData
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || 'Erreur lors de l’envoi');
+            }
+
+            alert('Article créé avec succès !');
+
+            console.log(data);
+
+            // Réinitialisation
+            setTitle('');
+            setAlt('');
+            setContent('');
+            setPicture(null);
+
+        } catch (error) {
+
+            console.error(error);
+            alert(error.message);
+
+        }
     };
 
     return (
@@ -52,13 +99,11 @@ const Presentation = () => {
                 Welcome to the Presentation Page
             </h1>
 
-            <div>
-                <p className="text-lg text-white text-center">
-                    Voici ma page de présentation, il s'agit en fait de faire
-                    une présentation de mon application, je me suis en effet
-                    remis à coder avec React.
-                </p>
-            </div>
+            <p className="text-lg text-white text-center">
+                Voici ma page de présentation, il s'agit en fait de faire
+                une présentation de mon application, je me suis en effet
+                remis à coder avec React.
+            </p>
 
             <div className="flex flex-col items-center justify-center my-4">
                 <img
@@ -89,44 +134,33 @@ const Presentation = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
-                    {/* Titre */}
                     <InputComp
                         labelName="Titre de la photo"
                         className="w-full border rounded p-2 bg-zinc-300 text-black"
                         type="text"
                         placeholder="Votre titre ici"
                         value={title}
-                        onChange={(e) => {
-                        setTitle(e.target.value);
-                        console.log("Titre en cours :", e.target.value);
-                    }}
+                        onChange={(e) => setTitle(e.target.value)}
                     />
 
-                    {/* Commentaire */}
                     <InputComp
                         labelName="Court commentaire"
                         className="w-full border rounded p-2 bg-zinc-300 text-black"
                         type="text"
                         placeholder="Votre description"
-                        value={comment}
-                        onChange={(e) => {setComment(e.target.value);
-                            console.log("commentaire :", e.target.value)
-                        }}
+                        value={alt}
+                        onChange={(e) => setAlt(e.target.value)}
                     />
 
-                    {/* Article */}
                     <InputComp
                         labelName="Article sur la photo"
                         className="w-full border rounded p-2 bg-zinc-300 text-black"
                         type="textarea"
                         placeholder="Votre article ici"
-                        value={article}
-                        onChange={(e) => {setArticle(e.target.value);
-                            console.log("article :", e.target.value)
-                        }}
+                        value={content}
+                        onChange={(e) => setContent(e.target.value)}
                     />
-
-                    {/* Photo */}
+  
                     <div className="flex flex-col gap-3">
 
                         <InputComp
@@ -134,19 +168,10 @@ const Presentation = () => {
                             className="w-full border rounded p-2 bg-zinc-300 text-black"
                             type="file"
                             accept="image/*"
-                            id= "picture"
-                            onChange={(e) => {
-                                const file = e.target.files[0];
-
-                                if (file && file.type.startsWith("image/")) {
-                                    setPhoto(file);
-                                } else {
-                                    setPhoto(null);
-                                }
-                            }}
+                            id="picture"
+                            onChange={(e) => setPicture(e.target.files[0])}
                         />
 
-                        {/* Aperçu de la photo */}
                         {imageUrl && (
                             <img
                                 src={imageUrl}

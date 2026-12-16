@@ -20,7 +20,7 @@ const SignUp = ({ isVisible, onClose }) => {
     const [showRepeatPassword, setShowRepeatPassword] = useState(false);
 
 
-    const HandleSubmit = (e) => {
+    const HandleSubmit = async (e) => {
         e.preventDefault();
 
         // Réinitialisation des erreurs avant validation
@@ -58,24 +58,59 @@ const SignUp = ({ isVisible, onClose }) => {
         }
 
         /* Ici se trouvera le fetch pour envoyer les données à l'API */
+        // 3. ENVOI VERS L'API
+    // 3. ENVOI VERS L'API
+    try {
 
-        // Réinitialisation après inscription réussie
+        const response = await fetch("http://localhost:3000/api/users",
+             {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                pseudo: pseudo.trim(),
+                email: email.trim(),
+                pass: curpass
+            })
+
+        });
+
+        // 4. Récupération de la réponse
+        const data = await response.json();
+
+        // 5. Vérification du résultat
+        if (!response.ok) {
+            throw new Error(data.error || "Erreur d'inscription");
+        }
+
+        // 6. Succès
+        alert(data.message);
+
+        console.log("ID utilisateur :", data.id);
+
+        // 7. Réinitialisation du formulaire
         setPseudo("");
         setEmail("");
         setCurPass("");
         setReCurPass("");
 
-        setErrPseudo("");
-        setErrMail("");
-        setErrPass("");
-        setErrRepeatPass("");
-
         setShowPassword(false);
         setShowRepeatPassword(false);
 
         onClose();
-    };
 
+    } catch (error) {
+
+        console.error("Erreur :", error);
+        alert(error.message);
+
+    }
+
+};
 
     const handleClose = (e) => {
         if (e.target.id === "wrapper") {
